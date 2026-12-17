@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101310">
+  <meta name="description" content="Stillframe — a lightweight AI image studio for tablets and phones.">
+  <title>Stillframe — AI Image Studio</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Stillframe home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>STILLFRAME</span>
+      </a>
+      <div class="top-actions">
+        <span class="cloud-status"><span class="live-dot"></span> CLOUD ENGINE</span>
+        <button class="icon-btn" id="aboutBtn" aria-label="About Stillframe" title="About Stillframe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow"><span></span> YOUR AI IMAGE STUDIO</p>
+        <h1>Imagine it.<br><em>See it.</em></h1>
+        <p class="hero-copy">Create detailed images from a simple description. Your tablet runs the studio; remote GPUs do the heavy work.</p>
+      </section>
+
+      <section class="workspace">
+        <section class="panel controls" aria-label="Image settings">
+          <div class="panel-head">
+            <div><span class="step-label">01 / CREATE</span><h2>Your prompt</h2></div>
+            <button class="quiet-btn" id="clearPrompt" type="button">CLEAR</button>
+          </div>
+          <label class="sr-only" for="prompt">Describe your image</label>
+          <textarea id="prompt" maxlength="1200" placeholder="A photorealistic midnight street in Tokyo after rain, reflections across the road, a silver sports car under soft neon light…" spellcheck="true"></textarea>
+          <div class="prompt-meta"><span>Describe the subject, setting, light and mood.</span><span id="charCount">0 / 1200</span></div>
+          <div class="examples" aria-label="Prompt examples">
+            <button type="button" class="example-chip" data-prompt="A tiny wooden cabin beside a still alpine lake at sunrise, mist over the water, realistic landscape photography">Landscape</button>
+            <button type="button" class="example-chip" data-prompt="A premium studio photograph of a brushed titanium wristwatch, softbox reflections, precise details, dark seamless background">Product</button>
+            <button type="button" class="example-chip" data-prompt="A candid editorial portrait in soft window light, natural expression, realistic skin texture, shallow depth of field">Portrait</button>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="style">VISUAL STYLE</label><span class="hint">CHOOSE A LOOK</span></div>
+            <div class="select-wrap">
+              <select id="style">
+                <option value="photo">Photorealistic</option>
+                <option value="cinema">Cinematic</option>
+                <option value="portrait">Portrait photography</option>
+                <option value="product">Product photography</option>
+                <option value="architecture">Architecture</option>
+                <option value="macro">Macro photography</option>
+                <option value="illustration">Digital illustration</option>
+              </select>
+              <span class="select-arrow">⌄</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><span class="field-label">ASPECT RATIO</span><span class="hint">OUTPUT SHAPE</span></div>
+            <div class="ratio-grid" role="group" aria-label="Aspect ratio">
+              <button class="ratio selected" type="button" data-ratio="square" aria-pressed="true"><span class="ratio-shape square-shape"></span><b>Square</b><small>1:1</small></button>
+              <button class="ratio" type="button" data-ratio="portrait" aria-pressed="false"><span class="ratio-shape portrait-shape"></span><b>Portrait</b><small>3:4</small></button>
+              <button class="ratio" type="button" data-ratio="landscape" aria-pressed="false"><span class="ratio-shape landscape-shape"></span><b>Landscape</b><small>4:3</small></button>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="field">
+              <div class="field-head"><label for="size">IMAGE SIZE</label></div>
+              <div class="select-wrap">
+                <select id="size">
+                  <option value="768" selected>768 px · Faster</option>
+                  <option value="1024">1024 px · More detail</option>
+                </select>
+                <span class="select-arrow">⌄</span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="count">VARIATIONS</label></div>
+              <div class="select-wrap">
+                <select id="count">
+                  <option value="1" selected>1 image</option>
+                  <option value="2">2 images</option>
+                  <option value="3">3 images</option>
+                </select>
+                <span class="select-arrow">⌄</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="generate-btn" id="generateBtn" type="button">
+            <span id="generateLabel">Generate image</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><path d="m12 8 1.1 2.9L16 12l-2.9 1.1L12 16l-1.1-2.9L8 12l2.9-1.1L12 8Z"/></svg>
+          </button>
+          <div class="engine-note"><span class="shield">↗</span><span>Remote GPU generation · no model download on your tablet</span></div>
+          <div class="limit-note"><span class="limit-dot"></span><span>Free service: up to 100 requests per IP per day. Shared network limits may apply.</span></div>
+        </section>
+
+        <section class="results" aria-label="Generated images">
+          <div class="results-head">
+            <div><span class="step-label">02 / RESULTS</span><h2>Your canvas</h2></div>
+            <div class="result-count" id="resultCount">0 IMAGES</div>
+          </div>
+          <div class="canvas panel" id="canvas">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-art" aria-hidden="true"><span class="art-sun"></span><span class="art-mountain one"></span><span class="art-mountain two"></span><span class="art-frame"></span></div>
+              <h3>Your next idea starts here.</h3>
+              <p>Write a prompt, choose a style<br>and generate your first image.</p>
+              <span class="empty-caption">READY WHEN YOU ARE</span>
+            </div>
+            <div class="loading-state hidden" id="loadingState" aria-live="polite">
+              <div class="loader"><span></span><i></i></div>
+              <h3>Creating your image</h3>
+              <p id="loadingText">Sending your prompt to the image engine…</p>
+              <div class="loading-track"><span></span></div>
+              <small>KEEP THIS PAGE OPEN</small>
+            </div>
+            <div class="gallery hidden" id="gallery"></div>
+          </div>
+          <div class="results-foot">
+            <span class="status-indicator"><i id="statusDot"></i><span id="statusText">Ready · cloud engine</span></span>
+            <button class="quiet-btn hidden" id="clearHistory" type="button">CLEAR HISTORY</button>
+          </div>
+          <div class="notice" id="notice" role="status" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section class="bottom-info">
+        <div class="info-rule"></div>
+        <p><strong>MADE FOR MOBILE.</strong> Image processing happens online, so your Tab A9+ stays free to handle the interface. An internet connection is required.</p>
+      </section>
+    </main>
+
+    <footer class="footer"><span>STILLFRAME / AI IMAGE STUDIO</span><button id="installBtn" class="install-btn hidden" type="button">INSTALL APP</button><span>TABLET EDITION</span></footer>
+  </div>
+
+  <dialog id="aboutDialog" class="dialog">
+    <div class="dialog-head"><span class="step-label">ABOUT STILLFRAME</span><button class="icon-btn" id="closeAbout" aria-label="Close">×</button></div>
+    <h2>Light on your tablet.<br><em>Powered in the cloud.</em></h2>
+    <p>Stillframe's interface runs in your browser. Image generation is handled by GrexLabs and its selected upstream image provider, not by your tablet.</p>
+    <p>The free anonymous image endpoint documents a limit of up to 100 requests per IP per day. The service may change its availability or limits, and image creation requires internet access.</p>
+    <p class="privacy-box">Your prompt is sent to the service and its upstream provider to generate the image. Avoid entering personal, private or sensitive information.</p>
+    <a href="https://www.grexlabs.in/image-api" target="_blank" rel="noopener">Read image service details ↗</a>
+  </dialog>
+
+  <dialog id="installDialog" class="dialog">
+    <div class="dialog-head"><span class="step-label">ADD TO HOME SCREEN</span><button class="icon-btn" id="closeInstall" aria-label="Close">×</button></div>
+    <h2>Keep Stillframe<br><em>on your home screen.</em></h2>
+    <p>In Chrome, tap the three-dot menu, then choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. The wording can vary by browser.</p>
+    <p>The app shell can open offline, but generating images always needs an internet connection.</p>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
