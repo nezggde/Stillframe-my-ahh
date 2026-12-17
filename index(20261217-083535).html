@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101310">
+  <meta name="description" content="Stillframe — a lightweight AI image studio for tablets and phones.">
+  <title>Stillframe Studio — AI Image Generator</title>
+  <style>
+:root{color-scheme:dark;--bg:#101310;--panel:#171b17;--panel-2:#121612;--line:#2a3229;--soft:#222a22;--text:#eef2e9;--muted:#9aa397;--dim:#707a70;--accent:#d4ef9b;--accent-dark:#a8ca6b;--danger:#e7a49a;--radius:16px}
+*{box-sizing:border-box}html{min-width:320px;background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -18%,rgba(168,202,107,.09),transparent 48%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,textarea,select{font:inherit}button{color:inherit}.shell{width:min(1180px,calc(100% - 56px));margin:0 auto}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--soft)}.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.17em}.brand-mark{width:22px;height:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:3px;transform:rotate(-8deg)}.brand-mark i{border:1px solid var(--accent);border-radius:3px}.brand-mark i:nth-child(2),.brand-mark i:nth-child(3){background:var(--accent)}.top-actions{display:flex;align-items:center;gap:14px}.cloud-status{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #344032;border-radius:30px;color:#c1cbbd;font:500 10px ui-monospace,monospace;letter-spacing:.1em}.live-dot,.limit-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px #d4ef9b55}.icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:transparent;color:#aab4a7;cursor:pointer;font-size:20px}.icon-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.hero{padding:58px 0 38px}.eyebrow,.step-label,.field-head label,.field-label,.hint,.empty-caption,.loading-state small,.footer,.quiet-btn,.limit-note,.engine-note{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:10px;letter-spacing:.16em;margin:0 0 17px}.eyebrow span{width:22px;height:1px;background:var(--accent)}h1{font-size:clamp(42px,6vw,64px);line-height:1.02;letter-spacing:-.065em;font-weight:650;margin:0 0 14px}h1 em,.dialog h2 em{font-style:normal;color:#899586}.hero-copy{max-width:510px;margin:0;color:#a7b0a3;font-size:14px;line-height:1.7}.workspace{display:grid;grid-template-columns:minmax(340px,430px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:linear-gradient(145deg,rgba(255,255,255,.025),transparent 45%),var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.controls{padding:23px}.panel-head,.results-head{display:flex;align-items:flex-start;justify-content:space-between}.step-label{display:block;color:#768174;font-size:9px;letter-spacing:.14em;margin-bottom:7px}.panel-head h2,.results-head h2{font-size:19px;font-weight:650;letter-spacing:-.035em;margin:0}.quiet-btn{border:0;background:none;padding:5px 0;color:#929d8f;font-size:9px;letter-spacing:.12em;cursor:pointer}.quiet-btn:hover{color:var(--accent)}textarea{display:block;width:100%;min-height:135px;margin-top:21px;padding:14px 15px;resize:vertical;border:1px solid #354034;border-radius:10px;background:#111511;color:var(--text);outline:none;font-size:13px;line-height:1.7}textarea::placeholder{color:#707b70}textarea:focus,select:focus{border-color:#9ab873;outline:2px solid #d4ef9b18}.prompt-meta{display:flex;justify-content:space-between;gap:10px;margin-top:8px;color:#758073;font-size:10px}.prompt-meta span:last-child{white-space:nowrap;font-family:ui-monospace,monospace}.examples{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.example-chip{border:1px solid #354033;background:#1a2019;color:#acb7a8;border-radius:30px;padding:7px 10px;font-size:10px;cursor:pointer}.example-chip:active{border-color:var(--accent);color:var(--accent)}.field{margin-top:22px;min-width:0}.field-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.field-head label,.field-label{color:#b4bdb0;font-size:9px;letter-spacing:.13em}.hint{color:#687368;font-size:8px;letter-spacing:.1em}.select-wrap{position:relative}.select-wrap select{appearance:none;width:100%;height:43px;padding:0 36px 0 12px;border:1px solid #354034;border-radius:8px;background:#111511;color:#dbe3d7;font-size:12px}.select-arrow{position:absolute;right:13px;top:7px;color:#8d9988;font-size:20px;pointer-events:none}.ratio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ratio{height:77px;border:1px solid #354034;border-radius:9px;background:#111511;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#b9c2b4;cursor:pointer}.ratio.selected{border-color:#a2c17a;background:#d4ef9b0c;box-shadow:inset 0 0 0 1px #d4ef9b12;color:#edf5e4}.ratio-shape{display:block;border:1px solid #9aa991;border-radius:2px;margin-bottom:3px}.square-shape{width:16px;height:16px}.portrait-shape{width:13px;height:18px}.landscape-shape{width:20px;height:14px}.ratio b{font-size:10px;font-weight:550}.ratio small{font:8px ui-monospace,monospace;color:#7f8a7d}.settings-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.settings-row .field{margin-top:19px}.generate-btn{width:100%;height:50px;margin-top:22px;border:0;border-radius:9px;background:var(--accent);color:#182012;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:750;cursor:pointer;transition:filter .18s,transform .18s}.generate-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.generate-btn:disabled{opacity:.65;cursor:wait;transform:none}.generate-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}.generate-btn.busy svg{animation:spin 2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.engine-note{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:13px;color:#889487;font-size:9px}.shield{font-size:13px;color:var(--accent)}.limit-note{display:flex;align-items:flex-start;justify-content:center;gap:7px;margin-top:10px;color:#7d897b;font-size:8px;line-height:1.5;text-align:center}.limit-dot{width:6px;height:6px;flex:0 0 6px;margin-top:3px;background:#a8b48d;box-shadow:none}.results{min-width:0}.results-head{min-height:58px;padding:2px 2px 13px}.result-count{padding-top:7px;color:#818c7e;font:9px ui-monospace,monospace;letter-spacing:.11em}.canvas{position:relative;min-height:590px;overflow:hidden;display:grid;place-items:center;background-color:#141914;background-image:radial-gradient(#30392f .7px,transparent .7px);background-size:18px 18px}.empty-state{text-align:center;padding:36px 18px}.empty-art{width:155px;height:142px;position:relative;margin:0 auto 23px;border:1px solid #344133;border-radius:12px;background:linear-gradient(145deg,#1c2821,#111a15);overflow:hidden}.art-sun{position:absolute;right:25px;top:22px;width:25px;height:25px;border-radius:50%;background:#d3e8a0;box-shadow:0 0 28px #d4ef9b55}.art-mountain{position:absolute;bottom:-42px;width:130px;height:110px;border-radius:50% 50% 0 0;transform:rotate(-22deg)}.art-mountain.one{left:-34px;background:#657f5b}.art-mountain.two{right:-47px;bottom:-53px;background:#293c30}.art-frame{position:absolute;inset:12px;border:1px solid #8a9a7950;border-radius:6px}.empty-state h3,.loading-state h3{font-size:17px;letter-spacing:-.03em;margin:0 0 8px}.empty-state p,.loading-state p{color:#8d998a;font-size:11px;line-height:1.8;margin:0 0 19px}.empty-caption,.loading-state small{color:#697667;font-size:8px;letter-spacing:.14em}.hidden{display:none!important}.loading-state{width:min(310px,calc(100% - 40px));padding:36px 0;text-align:center}.loader{position:relative;width:58px;height:58px;border:1px solid #526249;border-radius:50%;margin:0 auto 23px;animation:spin 4s linear infinite}.loader span{position:absolute;top:-4px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 15px #d4ef9b}.loader i{position:absolute;inset:8px;border:1px dashed #64765a;border-radius:50%}.loading-track{height:3px;background:#2a3329;border-radius:5px;overflow:hidden;margin:0 0 11px}.loading-track span{display:block;width:40%;height:100%;background:var(--accent);border-radius:5px;animation:travel 1.5s ease-in-out infinite}@keyframes travel{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}.gallery{width:100%;align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:12px;padding:13px}.image-card{min-width:0;overflow:hidden;border:1px solid #354034;border-radius:10px;background:#101410}.image-card:first-child:nth-last-child(1){grid-column:1/-1;max-width:min(100%,650px);justify-self:center}.image-card img{display:block;width:100%;aspect-ratio:var(--ratio,1/1);object-fit:contain;background:#0a0d0a}.image-card:first-child:nth-last-child(1) img{max-height:610px}.image-card-info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px}.image-card-info span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9ba695;font:9px ui-monospace,monospace}.image-actions{display:flex;align-items:center;gap:10px}.image-actions a,.image-actions button{border:0;background:none;padding:3px;color:var(--accent);font:9px ui-monospace,monospace;text-decoration:none;cursor:pointer}.image-actions button{color:#9eaa99}.results-foot{min-height:39px;display:flex;justify-content:space-between;align-items:center;padding:5px 2px 0}.status-indicator{display:flex;align-items:center;gap:8px;color:#869182;font-size:10px}.status-indicator i{width:6px;height:6px;border-radius:50%;background:var(--accent)}.status-indicator i.error{background:var(--danger)}.status-indicator i.busy{background:#e8c77e;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.35}}.notice{min-height:18px;padding:2px;color:var(--danger);font-size:10px;line-height:1.5}.bottom-info{display:grid;grid-template-columns:1px 1fr;gap:17px;align-items:center;margin-top:34px;padding:18px 0 22px;border-top:1px solid var(--soft)}.info-rule{height:30px;background:var(--accent-dark)}.bottom-info p{margin:0;color:#879184;font-size:10px;line-height:1.7}.bottom-info strong{color:#c5d0bd;font:9px ui-monospace,monospace;letter-spacing:.08em;margin-right:6px}.footer{min-height:58px;border-top:1px solid var(--soft);display:flex;align-items:center;justify-content:space-between;gap:12px;color:#6e796b;font-size:8px;letter-spacing:.12em}.install-btn{border:1px solid #4a5a40;border-radius:30px;background:#20291d;color:var(--accent);padding:8px 12px;font:9px ui-monospace,monospace;letter-spacing:.1em;cursor:pointer}.dialog{width:min(490px,calc(100% - 28px));max-height:85vh;overflow:auto;padding:24px;border:1px solid #3b4637;border-radius:15px;background:#171d17;color:var(--text);box-shadow:0 25px 100px #0009}.dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.dialog-head .step-label{margin:0}.dialog h2{font-size:26px;line-height:1.2;letter-spacing:-.05em;margin:0 0 16px}.dialog p{color:#a6b09f;font-size:12px;line-height:1.75}.dialog a{color:var(--accent);font-size:11px;text-decoration:none}.privacy-box{border:1px solid #424e3a;border-radius:8px;background:#d4ef9b0a;padding:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.shell{width:min(100% - 36px,720px)}.hero{padding-top:42px}.workspace{grid-template-columns:1fr}.results{margin-top:8px}.canvas{min-height:440px}}
+@media(max-width:560px){.shell{width:calc(100% - 26px)}.topbar{height:62px}.cloud-status{font-size:8px;padding:7px 8px}.top-actions{gap:8px}.hero{padding:34px 0 25px}h1{font-size:45px}.hero-copy{font-size:12px}.controls{padding:17px}.canvas{min-height:390px}.gallery{grid-template-columns:1fr}.image-card:first-child:nth-last-child(1){grid-column:auto}.footer{font-size:7px}}
+@media(min-width:901px) and (max-height:950px){.canvas{min-height:540px}}
+@media(hover:none){button{touch-action:manipulation}.generate-btn{min-height:52px}.ratio{min-height:80px}}
+
+/* STILLFRAME STUDIO REFRESH */
+
+:root{color-scheme:dark;--bg:#080b0a;--panel:#111714;--panel2:#151e19;--line:rgba(210,235,218,.11);--muted:#9aa99e;--accent:#c7f08a;--accent2:#e3ffc0;--text:#f3f7f1}
+*{ -webkit-tap-highlight-color:transparent } body{background:radial-gradient(ellipse at 78% -15%,rgba(154,205,105,.13),transparent 36%),radial-gradient(ellipse at 0% 38%,rgba(73,116,89,.10),transparent 34%),var(--bg);color:var(--text)}
+.shell{max-width:1440px}.topbar{border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}.brand{letter-spacing:.18em;font-weight:800}.brand-mark{filter:drop-shadow(0 0 10px rgba(199,240,138,.28))}.cloud-status{border:1px solid rgba(199,240,138,.18);background:rgba(199,240,138,.06);padding:8px 12px;border-radius:999px}
+.hero{padding-top:clamp(30px,6vw,72px);padding-bottom:clamp(26px,4vw,48px)}.hero h1{font-size:clamp(3.3rem,8vw,6.6rem);line-height:.91;letter-spacing:-.075em}.hero h1 em{color:var(--accent);font-style:normal}.hero-copy{max-width:580px;color:#aab8ad;line-height:1.7}.eyebrow{letter-spacing:.2em;color:var(--accent)}
+.workspace{gap:22px;align-items:start}.panel,.canvas{background:linear-gradient(160deg,rgba(23,32,26,.98),rgba(12,17,14,.98));border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 70px rgba(0,0,0,.22)}.controls{padding:clamp(18px,3vw,28px)}.panel-head h2,.results-head h2{font-size:1.55rem;letter-spacing:-.04em}.step-label{color:var(--accent);letter-spacing:.18em}.controls textarea{background:#090e0b;border:1px solid rgba(208,230,214,.13);border-radius:15px;min-height:158px;padding:17px;color:#f4f7f2;line-height:1.65}.controls textarea:focus{border-color:rgba(199,240,138,.62);box-shadow:0 0 0 3px rgba(199,240,138,.08);outline:none}.example-chip,.ratio,.select-wrap select{background:#0d130f;border:1px solid var(--line);border-radius:12px;color:#dce8de}.example-chip{padding:9px 13px}.example-chip:active,.ratio:active{transform:scale(.98)}.ratio.selected{border-color:var(--accent);background:rgba(199,240,138,.09);box-shadow:inset 0 0 0 1px rgba(199,240,138,.14)}.ratio.selected b{color:var(--accent2)}.select-wrap select{min-height:46px;padding:0 38px 0 13px}.field-head label,.field-label{color:#dbe6dc;letter-spacing:.13em}.hint{color:#738279}.generate-btn{min-height:58px;border:0;border-radius:14px;background:linear-gradient(105deg,#d9f8a8,#a9dc72);color:#10170d;font-weight:850;letter-spacing:.01em;box-shadow:0 10px 28px rgba(166,218,111,.18);transition:transform .18s,filter .18s}.generate-btn:active{transform:translateY(1px) scale(.99)}.generate-btn:disabled{filter:saturate(.55);opacity:.7}.engine-note,.limit-note{color:#9aa99e}.limit-note{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.025)}.canvas{min-height:500px;overflow:hidden}.empty-state h3,.loading-state h3{font-size:1.35rem;letter-spacing:-.03em}.empty-state p,.loading-state p{color:#9aa99e;line-height:1.6}.empty-art{filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}.image-card{background:#0b100d;border:1px solid var(--line);border-radius:16px;overflow:hidden}.image-card img{display:block;width:100%;height:auto;object-fit:contain;background:#070a08}.image-card-info{padding:12px}.image-actions a,.image-actions button{border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--accent2);background:#121a15}.notice{border-radius:12px}.bottom-info{color:#8e9d92}.footer{border-top:1px solid var(--line);color:#758278}
+@media(max-width:760px){.workspace{gap:16px}.canvas{min-height:360px}.hero h1{font-size:clamp(3.2rem,16vw,5.2rem)}.topbar{padding-top:12px;padding-bottom:12px}}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Stillframe home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>STILLFRAME</span>
+      </a>
+      <div class="top-actions">
+        <span class="cloud-status"><span class="live-dot"></span> CLOUD ENGINE</span>
+        <button class="icon-btn" id="aboutBtn" aria-label="About Stillframe" title="About Stillframe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow"><span></span> YOUR AI IMAGE STUDIO</p>
+        <h1>Imagine it.<br><em>See it.</em></h1>
+        <p class="hero-copy">A focused image studio for lifelike results. Describe the scene clearly; the remote image engine handles the rendering.</p>
+      </section>
+
+      <section class="workspace">
+        <section class="panel controls" aria-label="Image settings">
+          <div class="panel-head">
+            <div><span class="step-label">01 / CREATE</span><h2>Describe your image</h2></div>
+            <button class="quiet-btn" id="clearPrompt" type="button">CLEAR</button>
+          </div>
+          <label class="sr-only" for="prompt">Describe your image</label>
+          <textarea id="prompt"  placeholder="A photorealistic midnight street in Tokyo after rain, reflections across the road, a silver sports car under soft neon light…" spellcheck="true"></textarea>
+          <div class="prompt-meta"><span>Describe the subject, setting, light and mood.</span><span id="charCount">0 characters</span></div>
+          <div class="examples" aria-label="Prompt examples">
+            <button type="button" class="example-chip" data-prompt="A tiny wooden cabin beside a still alpine lake at sunrise, mist over the water, realistic landscape photography">Landscape</button>
+            <button type="button" class="example-chip" data-prompt="A premium studio photograph of a brushed titanium wristwatch, softbox reflections, precise details, dark seamless background">Product</button>
+            <button type="button" class="example-chip" data-prompt="A candid editorial portrait in soft window light, natural expression, realistic skin texture, shallow depth of field">Portrait</button>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="style">VISUAL STYLE</label><span class="hint">CHOOSE A LOOK</span></div>
+            <div class="select-wrap">
+              <select id="style">
+                <option value="photo">Photorealistic</option>
+                <option value="cinema">Cinematic</option>
+                <option value="portrait">Portrait photography</option>
+                <option value="product">Product photography</option>
+                <option value="architecture">Architecture</option>
+                <option value="macro">Macro photography</option>
+                <option value="illustration">Digital illustration</option>
+              </select>
+              <span class="select-arrow">⌄</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><span class="field-label">ASPECT RATIO</span><span class="hint">OUTPUT SHAPE</span></div>
+            <div class="ratio-grid" role="group" aria-label="Aspect ratio">
+              <button class="ratio selected" type="button" data-ratio="square" aria-pressed="true"><span class="ratio-shape square-shape"></span><b>Square</b><small>1:1</small></button>
+              <button class="ratio" type="button" data-ratio="portrait" aria-pressed="false"><span class="ratio-shape portrait-shape"></span><b>Portrait</b><small>3:4</small></button>
+              <button class="ratio" type="button" data-ratio="landscape" aria-pressed="false"><span class="ratio-shape landscape-shape"></span><b>Landscape</b><small>4:3</small></button>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="field">
+              <div class="field-head"><label for="size">IMAGE SIZE</label></div>
+              <div class="select-wrap">
+                <select id="size">
+                  <option value="768" selected>768 px · Balanced</option>
+                  <option value="1024">1024 px · More detail</option>
+                </select>
+                <span class="select-arrow">⌄</span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="count">VARIATIONS</label></div>
+              <div class="select-wrap">
+                <select id="count">
+                  <option value="1" selected>1 image</option>
+                  <option value="2">2 images</option>
+                  <option value="3">3 images</option>
+                </select>
+                <span class="select-arrow">⌄</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="generate-btn" id="generateBtn" type="button">
+            <span id="generateLabel">Generate image</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><path d="m12 8 1.1 2.9L16 12l-2.9 1.1L12 16l-1.1-2.9L8 12l2.9-1.1L12 8Z"/></svg>
+          </button>
+          <div class="engine-note"><span class="shield">↗</span><span>Remote GPU generation · no model download on your tablet</span></div>
+          <div class="limit-note"><span class="limit-dot"></span><span>Free endpoint limits are set by the provider and may change. No unlimited-generation promise.</span></div>
+        </section>
+
+        <section class="results" aria-label="Generated images">
+          <div class="results-head">
+            <div><span class="step-label">02 / RESULTS</span><h2>Your canvas</h2></div>
+            <div class="result-count" id="resultCount">0 IMAGES</div>
+          </div>
+          <div class="canvas panel" id="canvas">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-art" aria-hidden="true"><span class="art-sun"></span><span class="art-mountain one"></span><span class="art-mountain two"></span><span class="art-frame"></span></div>
+              <h3>Your next idea starts here.</h3>
+              <p>Write a prompt, choose a style<br>and generate your first image.</p>
+              <span class="empty-caption">READY WHEN YOU ARE</span>
+            </div>
+            <div class="loading-state hidden" id="loadingState" aria-live="polite">
+              <div class="loader"><span></span><i></i></div>
+              <h3>Creating your image</h3>
+              <p id="loadingText">Sending your prompt to the image engine…</p>
+              <div class="loading-track"><span></span></div>
+              <small>KEEP THIS PAGE OPEN</small>
+            </div>
+            <div class="gallery hidden" id="gallery"></div>
+          </div>
+          <div class="results-foot">
+            <span class="status-indicator"><i id="statusDot"></i><span id="statusText">Ready · cloud engine</span></span>
+            <button class="quiet-btn hidden" id="clearHistory" type="button">CLEAR HISTORY</button>
+          </div>
+          <div class="notice" id="notice" role="status" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section class="bottom-info">
+        <div class="info-rule"></div>
+        <p><strong>MADE FOR MOBILE.</strong> Image processing happens online, so your Tab A9+ stays free to handle the interface. An internet connection is required.</p>
+      </section>
+    </main>
+
+    <footer class="footer"><span>STILLFRAME / AI IMAGE STUDIO</span><span>TABLET EDITION</span></footer>
+  </div>
+
+  <dialog id="aboutDialog" class="dialog">
+    <div class="dialog-head"><span class="step-label">ABOUT STILLFRAME</span><button class="icon-btn" id="closeAbout" aria-label="Close">×</button></div>
+    <h2>Light on your tablet.<br><em>Powered in the cloud.</em></h2>
+    <p>Stillframe's interface runs in your browser. Image generation is handled by GrexLabs and its selected upstream image provider, not by your tablet. Stillframe does not control the provider's model, moderation, usage quotas or availability.</p>
+    <p>The image endpoint is provided by a third party. Its model, quality, availability, pricing and request limits can change. Provider-side safety rules, quotas, pricing and availability remain in effect.</p>
+    <p class="privacy-box">Your prompt is sent to the service and its upstream provider to generate the image. Avoid entering personal, private or sensitive information.</p>
+    <a href="https://www.grexlabs.in/image-api" target="_blank" rel="noopener">Read image service details ↗</a>
+  </dialog>
+
+  <dialog id="installDialog" class="dialog" hidden>
+    <div class="dialog-head"><span class="step-label">ADD TO HOME SCREEN</span><button class="icon-btn" id="closeInstall" aria-label="Close">×</button></div>
+    <h2>Keep Stillframe<br><em>on your home screen.</em></h2>
+    <p>In Chrome, tap the three-dot menu, then choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. The wording can vary by browser.</p>
+    <p>The app shell can open offline, but generating images always needs an internet connection.</p>
+  </dialog>
+
+  <script>
+(() => {
+  "use strict";
+  const API_URL = "https://www.grexlabs.in/api/v1/images/generations";
+  const DB_NAME = "stillframe-tablet-v1";
+  const STORE_NAME = "images";
+  const $ = (selector) => document.querySelector(selector);
+
+  const promptInput = $("#prompt");
+  const generateBtn = $("#generateBtn");
+  const generateLabel = $("#generateLabel");
+  const emptyState = $("#emptyState");
+  const loadingState = $("#loadingState");
+  const gallery = $("#gallery");
+  const notice = $("#notice");
+  const statusText = $("#statusText");
+  const statusDot = $("#statusDot");
+  const resultCount = $("#resultCount");
+  const clearHistoryBtn = $("#clearHistory");
+  let selectedRatio = "square";
+  let busy = false;
+  let dbPromise;
+  let activeObjectUrls = [];
+  let deferredInstallPrompt = null;
+
+  const STYLE_PROMPTS = {
+    photo: "Photorealistic professional photograph, believable natural lighting, realistic materials and textures, authentic fine detail, lifelike color and natural imperfections.",
+    cinema: "Photorealistic cinematic film still, thoughtful composition, atmospheric practical lighting, subtle film grain, natural color grading and realistic details.",
+    portrait: "Photorealistic editorial portrait photography, natural facial details and skin texture, relaxed authentic expression, soft directional light, shallow depth of field.",
+    product: "Premium photorealistic commercial product photography, accurate materials, controlled studio lighting, crisp focus, refined reflections and clean composition.",
+    architecture: "Photorealistic architectural photography, accurate perspective, realistic building materials, balanced natural light, crisp details and professional composition.",
+    macro: "Photorealistic macro photography, precise fine texture, close focus, natural depth of field, detailed subject and believable lighting.",
+    illustration: "High-quality digital illustration, polished composition, carefully designed shapes, rich details and refined visual finish."
+  };
+
+  function setStatus(message, state = "ready") {
+    statusText.textContent = message;
+    statusDot.className = state === "ready" ? "" : state;
+  }
+
+  function showNotice(message = "") {
+    notice.textContent = message;
+  }
+
+  function setBusy(value) {
+    busy = value;
+    generateBtn.disabled = value;
+    generateBtn.classList.toggle("busy", value);
+    generateLabel.textContent = value ? "Generating…" : "Generate image";
+    loadingState.classList.toggle("hidden", !value);
+    if (value) {
+      emptyState.classList.add("hidden");
+      gallery.classList.add("hidden");
+      setStatus("Generating on remote GPU…", "busy");
+    }
+  }
+
+  function updateCharCount() {
+    $("#charCount").textContent = `${promptInput.value.length.toLocaleString()} characters`;
+  }
+
+  function openDatabase() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) {
+        reject(new Error("This browser does not support local image history."));
+        return;
+      }
+      const request = indexedDB.open(DB_NAME, 1);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          const store = db.createObjectStore(STORE_NAME, { keyPath: "id" });
+          store.createIndex("created", "created");
+        }
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error || new Error("Could not open local image history."));
+    });
+    return dbPromise;
+  }
+
+  async function saveImageRecord(record) {
+    const db = await openDatabase();
+    await new Promise((resolve, reject) => {
+      const transaction = db.transaction(STORE_NAME, "readwrite");
+      transaction.objectStore(STORE_NAME).put(record);
+      transaction.oncomplete = resolve;
+      transaction.onerror = () => reject(transaction.error || new Error("Could not save this image."));
+      transaction.onabort = () => reject(transaction.error || new Error("Saving the image was cancelled."));
+    });
+  }
+
+  async function getHistory() {
+    const db = await openDatabase();
+    return new Promise((resolve, reject) => {
+      const request = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).getAll();
+      request.onsuccess = () => resolve((request.result || []).sort((a, b) => b.created - a.created));
+      request.onerror = () => reject(request.error || new Error("Could not read image history."));
+    });
+  }
+
+
+  async function clearHistory() {
+    const db = await openDatabase();
+    await new Promise((resolve, reject) => {
+      const transaction = db.transaction(STORE_NAME, "readwrite");
+      transaction.objectStore(STORE_NAME).clear();
+      transaction.oncomplete = resolve;
+      transaction.onerror = () => reject(transaction.error || new Error("Could not clear image history."));
+    });
+  }
+
+  function releaseObjectUrls() {
+    activeObjectUrls.forEach((url) => URL.revokeObjectURL(url));
+    activeObjectUrls = [];
+  }
+
+  async function renderGallery() {
+    releaseObjectUrls();
+    let records = [];
+    try {
+      records = await getHistory();
+    } catch (error) {
+      showNotice(error.message || "Local image history is unavailable in this browser.");
+    }
+    resultCount.textContent = `${records.length} IMAGE${records.length === 1 ? "" : "S"}`;
+    clearHistoryBtn.classList.toggle("hidden", records.length === 0);
+    gallery.replaceChildren();
+
+    if (!records.length) {
+      gallery.classList.add("hidden");
+      emptyState.classList.remove("hidden");
+      return;
+    }
+
+    emptyState.classList.add("hidden");
+    gallery.classList.remove("hidden");
+    for (const record of records) {
+      const card = document.createElement("article");
+      card.className = "image-card";
+      const objectUrl = record.blob ? URL.createObjectURL(record.blob) : record.imageUrl;
+      if (record.blob) activeObjectUrls.push(objectUrl);
+
+      const imageLink = document.createElement("a");
+      imageLink.href = objectUrl;
+      imageLink.target = "_blank";
+      imageLink.rel = "noopener";
+      imageLink.setAttribute("aria-label", "Open full-size image");
+      const image = document.createElement("img");
+      image.src = objectUrl;
+      image.alt = record.prompt ? `Generated image: ${record.prompt}` : "Generated image";
+      image.loading = "lazy";
+      image.style.setProperty("--ratio", record.ratio === "portrait" ? "3 / 4" : record.ratio === "landscape" ? "4 / 3" : "1 / 1");
+      imageLink.append(image);
+
+      const footer = document.createElement("div");
+      footer.className = "image-card-info";
+      const label = document.createElement("span");
+      const time = new Date(record.created).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      label.textContent = time;
+      const actions = document.createElement("div");
+      actions.className = "image-actions";
+      const download = document.createElement("a");
+      download.href = objectUrl;
+      if (record.blob) {
+        const extension = record.blob.type.includes("jpeg") ? "jpg" : record.blob.type.includes("webp") ? "webp" : "png";
+        download.download = `stillframe-${record.id}.${extension}`;
+      } else {
+        download.target = "_blank";
+        download.rel = "noopener";
+      }
+      download.textContent = record.blob ? "SAVE ↓" : "OPEN ↗";
+      const reuse = document.createElement("button");
+      reuse.type = "button";
+      reuse.textContent = "REUSE PROMPT";
+      reuse.addEventListener("click", () => {
+        promptInput.value = record.originalPrompt || record.prompt || "";
+        updateCharCount();
+        promptInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        showNotice("Prompt restored. Edit it or generate again.");
+      });
+      actions.append(download, reuse);
+      footer.append(label, actions);
+      card.append(imageLink, footer);
+      gallery.append(card);
+    }
+  }
+
+  function dimensionsFor(ratio, size) {
+    const base = Number(size);
+    if (ratio === "portrait") return `${Math.round(base * 0.75)}x${base}`;
+    if (ratio === "landscape") return `${base}x${Math.round(base * 0.75)}`;
+    return `${base}x${base}`;
+  }
+
+  function decodeBase64Image(value) {
+    let mime = "image/png";
+    let base64 = value;
+    const match = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.*)$/s.exec(value);
+    if (match) {
+      mime = match[1];
+      base64 = match[2];
+    }
+    const binary = atob(base64.replace(/\s/g, ""));
+    const chunkSize = 1024 * 64;
+    const chunks = [];
+    for (let offset = 0; offset < binary.length; offset += chunkSize) {
+      const slice = binary.slice(offset, offset + chunkSize);
+      const bytes = new Uint8Array(slice.length);
+      for (let index = 0; index < slice.length; index += 1) bytes[index] = slice.charCodeAt(index);
+      chunks.push(bytes);
+    }
+    return new Blob(chunks, { type: mime });
+  }
+
+  async function resolveImageData(imageItem) {
+    if (typeof imageItem.b64_json === "string" && imageItem.b64_json.length > 0) {
+      return { blob: decodeBase64Image(imageItem.b64_json), imageUrl: null };
+    }
+    if (typeof imageItem.url === "string" && imageItem.url.startsWith("https://")) {
+      try {
+        const response = await fetch(imageItem.url, { mode: "cors", cache: "no-store" });
+        if (response.ok) {
+          const blob = await response.blob();
+          if (blob.type.startsWith("image/")) return { blob, imageUrl: null };
+        }
+      } catch {
+        // A cross-origin image URL can still be displayed even when it cannot be cached as a Blob.
+      }
+      return { blob: null, imageUrl: imageItem.url };
+    }
+    throw new Error("The image service returned an unknown image format.");
+  }
+
+  function readApiError(data, status) {
+    const message = data?.error?.message || data?.detail || data?.message || data?.error || "";
+    if (status === 429) return "The free image service is busy or its daily IP limit has been reached. Try again later.";
+    if (status === 413) return "The image request was too large. Choose a smaller image size or fewer variations.";
+    if (status === 503 || status === 502) return "The image service is temporarily unavailable. Please try again later.";
+    if (typeof message === "string" && message.trim()) return message.trim();
+    return `Image generation failed (HTTP ${status}). Please try again.`;
+  }
+
+  async function generate() {
+    if (busy) return;
+    const originalPrompt = promptInput.value.trim();
+    if (originalPrompt.length < 5) {
+      showNotice("Add a little more detail to your prompt first.");
+      promptInput.focus();
+      return;
+    }
+
+    const style = STYLE_PROMPTS[$("#style").value] || STYLE_PROMPTS.photo;
+    const fidelityGuide = "Follow the user's described subject, objects, setting, composition, time of day, and mood faithfully. Do not add unrelated objects or change the requested scene. Render as a believable real-world photograph with physically plausible light, natural colors, realistic material response, authentic texture, subtle optical imperfections, and restrained post-processing. Avoid the synthetic CGI look, waxy surfaces, oversharpening, excessive clarity, artificial symmetry, text, logos, watermarks, and visual artifacts.";
+    const finalPrompt = `${originalPrompt}. ${style} ${fidelityGuide}`;
+    const count = Number($("#count").value);
+    const size = dimensionsFor(selectedRatio, $("#size").value);
+    showNotice("");
+    $("#loadingText").textContent = "Sending your prompt to the image engine…";
+    setBusy(true);
+
+    const started = performance.now();
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          prompt: finalPrompt,
+          n: count,
+          size,
+          model: "auto",
+          response_format: "b64_json"
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(readApiError(data, response.status));
+      if (!Array.isArray(data.data) || data.data.length === 0) {
+        throw new Error("The image service did not return an image. Try a different description.");
+      }
+
+      let saved = 0;
+      for (const imageItem of data.data) {
+        const imageData = await resolveImageData(imageItem);
+        if (imageData.blob && !imageData.blob.type.startsWith("image/")) throw new Error("The image response was not a valid image.");
+        const id = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`).replace(/[^a-zA-Z0-9-]/g, "");
+        await saveImageRecord({
+          id,
+          blob: imageData.blob,
+          imageUrl: imageData.imageUrl,
+          prompt: finalPrompt,
+          originalPrompt,
+          ratio: selectedRatio,
+          created: Date.now()
+        });
+        saved += 1;
+      }
+
+      const elapsed = Math.max(1, Math.round((performance.now() - started) / 1000));
+      await renderGallery();
+      setStatus(`Done · ${saved} image${saved === 1 ? "" : "s"} saved on this device`, "ready");
+      showNotice(`${saved} image${saved === 1 ? "" : "s"} created in about ${elapsed}s. Use SAVE to download a copy.`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Something went wrong while creating your image.";
+      if (/failed to fetch|networkerror|load failed/i.test(message)) {
+        showNotice("Could not reach the image service. Check your internet connection; if it keeps happening, the service may be unavailable or block this browser request.");
+      } else {
+        showNotice(message);
+      }
+      setStatus("Generation failed", "error");
+      try {
+        const records = await getHistory();
+        if (records.length) await renderGallery();
+        else emptyState.classList.remove("hidden");
+      } catch {
+        emptyState.classList.remove("hidden");
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  promptInput.addEventListener("input", updateCharCount);
+  promptInput.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") generate();
+  });
+  generateBtn.addEventListener("click", generate);
+  $("#clearPrompt").addEventListener("click", () => {
+    promptInput.value = "";
+    updateCharCount();
+    showNotice("");
+    promptInput.focus();
+  });
+
+  document.querySelectorAll(".ratio").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedRatio = button.dataset.ratio;
+      document.querySelectorAll(".ratio").forEach((option) => {
+        const active = option === button;
+        option.classList.toggle("selected", active);
+        option.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+
+  document.querySelectorAll(".example-chip").forEach((button) => {
+    button.addEventListener("click", () => {
+      promptInput.value = button.dataset.prompt || "";
+      updateCharCount();
+      promptInput.focus();
+      showNotice("Example prompt loaded. Change any details before generating.");
+    });
+  });
+
+  clearHistoryBtn.addEventListener("click", async () => {
+    try {
+      await clearHistory();
+      await renderGallery();
+      showNotice("Saved image history cleared from this browser.");
+      setStatus("Ready · cloud engine", "ready");
+    } catch (error) {
+      showNotice(error.message || "Could not clear local history.");
+    }
+  });
+
+  const aboutDialog = $("#aboutDialog");
+  $("#aboutBtn").addEventListener("click", () => aboutDialog.showModal());
+  $("#closeAbout").addEventListener("click", () => aboutDialog.close());
+  aboutDialog.addEventListener("click", (event) => { if (event.target === aboutDialog) aboutDialog.close(); });
+
+  updateCharCount();
+  renderGallery().catch(() => {
+    setStatus("Ready · cloud engine", "ready");
+    emptyState.classList.remove("hidden");
+  });
+  setStatus("Ready · cloud engine", "ready");
+})();
+
+  </script>
+</body>
+</html>
